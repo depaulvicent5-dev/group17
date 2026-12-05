@@ -623,6 +623,14 @@
       color: var(--card-accent, var(--accent));
     }
 
+    .author-reg {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 0.15rem;
+    }
+
     .author-meta span {
       font-size: 0.82rem;
       color: var(--muted);
@@ -734,9 +742,17 @@
     .hero h1 {
       font-size: clamp(2rem, 4.5vw, 3rem);
       font-weight: 800;
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.45rem;
       letter-spacing: -0.03em;
       line-height: 1.15;
+    }
+
+    .hero-reg {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.7rem;
     }
 
     .hero p {
@@ -1556,6 +1572,7 @@
         <div class="hero-text-side">
           <div class="hero-badge" id="heroBadge">Personal Journey</div>
           <h1 id="heroTitle">Group 17 Personal Blog</h1>
+          <div class="hero-reg" id="heroReg" style="display:none;"></div>
           <p id="heroSubtitle">Thoughts, experiences, and reflections from three key items of my journey.</p>
           <p class="intro" id="heroIntro" style="display:none;"></p>
           <div class="contact-tags" id="contactTags"></div>
@@ -1726,7 +1743,7 @@
           { label: "GitHub", url: "https://github.com/depaulvicent5-dev" },
           { label: "LinkedIn", url: "https://www.linkedin.com/in/de-paulvicent" },
           { label: "WhatsApp", url: "https://wa.me/256764845111" }
-          ],
+        ],
         extras: {
           hobbies: [
             { name: "Mobile Color Grading", meta: "Hobby · Log profiles & custom LUTs", body: "<p>Shooting flat Log footage on mobile and dialing in exposure, contrast, and color balance in post-production.</p><p>It trains visual discipline and sharpens attention to detail that carries right back into UI work.</p>" },
@@ -1821,7 +1838,7 @@
             title: "2: Fits, Gold Hoops & Main Character Energy",
             summary: "Expressing mood through bold outfits, rust-orange and coral accents, and gold details.",
             meta: "Style · Fashion · Everyday Expression",
-            body: `<p>Life is way too short for boring outfits. Whether pairing a bold rust-orange skirt with a sleek black top, styling high-waisted denim with a pop of coral, or finishing a look with a gold necklace, fashion is how I express my mood before saying a word.</p>`
+            body: `<p>Life is way too short for boring outfits. Whether pairing a bold rust-orange skirt with a sleek black top, styling high-waisted denim with coral, or finishing a look with a gold necklace, fashion is how I express my mood before saying a word.</p>`
           },
           3: {
             title: "3: Plot Twists, Thrillers & Aesthetic Living",
@@ -2225,6 +2242,7 @@
             </div>
             <div class="author-meta">
               <h3>${person.name}</h3>
+              ${person.reg ? `<div class="author-reg">${person.reg}</div>` : ''}
               <span>${person.role}</span>
             </div>
           </div>
@@ -2439,6 +2457,13 @@
 
       logoTitle.textContent = person.name;
       document.getElementById('heroTitle').textContent = `${person.name}'s Blog`;
+      const heroReg = document.getElementById('heroReg');
+      if (person.reg) {
+        heroReg.textContent = person.reg;
+        heroReg.style.display = 'block';
+      } else {
+        heroReg.style.display = 'none';
+      }
       document.getElementById('heroSubtitle').textContent = `Thoughts, experiences, and reflections from ${person.name}'s journey.`;
       document.getElementById('heroBadge').textContent = `${person.name.split(' ')[0]}'s Journey`;
       document.getElementById('floatingName').textContent = person.name;
